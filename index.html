@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>お正月ダラダラ食べ やめ隊！チェック表</title>
+<style>
+:root{--red:#b8232f;--gold:#c99a2e;--ivory:#fffaf0;--green:#3f6b35;--ink:#3a2a20}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;color:var(--ink);
+background:var(--red) radial-gradient(circle at 12px 12px,rgba(255,255,255,.09) 3px,transparent 4px) 0 0/28px 28px;padding:14px 12px 30px}
+main{max-width:440px;margin:0 auto;background:var(--ivory);border:3px solid var(--gold);outline:6px solid var(--ivory);border-radius:18px;padding:18px 14px 22px}
+header{text-align:center}
+.small{color:var(--red);font-weight:bold;font-size:14px}
+h1{font-size:25px;line-height:1.45;color:var(--red);margin:4px 0}
+.lead{font-size:13px;line-height:1.7}
+.mochi{width:190px;height:auto;display:block;margin:6px auto}
+.days{display:flex;gap:8px;margin:14px 0 12px}
+.days button{flex:1;padding:10px 0;border-radius:10px;border:2px solid var(--red);background:#fff;color:var(--red);font:bold 16px inherit;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--red);color:#fff}
+.item{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:68px;margin-bottom:10px;padding:10px 92px 10px 12px;text-align:left;
+background:#fff;border:2px solid #ead9ae;border-radius:14px;font-family:inherit;font-size:15px;font-weight:bold;line-height:1.5;color:var(--ink);cursor:pointer}
+.item span:nth-child(2){white-space:pre-line}
+.no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}
+.stamp{position:absolute;right:10px;top:50%;width:70px;height:54px;margin-top:-27px;border:2px dashed #d8c796;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#b3a57d}
+.item[aria-pressed=true]{background:#fff0ee;border-color:var(--red)}
+.item[aria-pressed=true] .stamp{border:0;top:50%;height:74px;width:74px;right:8px;margin-top:-37px;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both;transform:rotate(-8deg)}
+.stamp svg{width:100%;height:100%;overflow:visible}
+@keyframes pop{from{transform:scale(.2) rotate(-60deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+#praise{text-align:center;font-weight:bold;color:var(--red);font-size:18px;min-height:32px;margin:6px 0}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
+textarea{width:100%;border:2px solid #ead9ae;border-radius:12px;padding:10px;font:16px/1.6 inherit;background:#fff}
+.send{width:100%;margin-top:10px;padding:15px;border:0;border-radius:30px;font:bold 17px inherit;cursor:pointer;color:#fff;background:var(--red)}
+.send.line{background:#06a34b}
+#msg{text-align:center;font-size:13px;font-weight:bold;color:var(--green);min-height:22px;margin-top:8px;line-height:1.6}
+pre{white-space:pre-wrap;font:13px/1.7 inherit;background:#fff;border:1px dashed var(--gold);border-radius:10px;padding:10px;margin-top:6px;user-select:all}
+.note{font-size:11px;line-height:1.7;margin-top:12px;color:#6d5a4a}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="small">🎍 お正月3日間チャレンジ 🎍</p>
+  <h1>ダラダラ食べ<br>やめ隊！</h1>
+  <img class="mochi" src="mochi-600.png" width="600" height="600" alt="はちまきをして気合いを入れる鏡もち">
+  <p class="lead">できたところをタップしてね<br>1個でもできたら花丸💮</p>
+</header>
+
+<div class="days" id="days"></div>
+<div id="items"></div>
+<p id="praise" aria-live="polite"></p>
+
+<label for="memo">ひとこと（なくてもOK）</label>
+<textarea id="memo" rows="2" placeholder="今日の感想など"></textarea>
+
+<button class="send" id="copy" type="button">📋 報告文をコピーする</button>
+<button class="send line" id="share" type="button">LINEで送る</button>
+<p id="msg" aria-live="polite"></p>
+
+<p class="note"><b>📱 はじめに、ホーム画面に追加してね</b><br>iPhone：Safariで開いて「共有」→「ホーム画面に追加」<br>Android：Chromeで開いて右上の「︙」→「ホーム画面に追加」<br>3日間、追加したアイコンから開いてね</p>
+<p class="note">オプチャに貼って投稿してね。<br>※膝や腰が不安な人はスクワットお休みOK<br>※水分制限がある人は先生の指示を優先してね<br>※チェックはこのスマホの中だけに保存されます</p>
+</main>
+<script>
+const ITEMS=[["食べ終わったら\n食卓を片付けた","片付け"],["食後すぐ歯を磨いた","歯みがき"],["食後はいったん立った","立った"],["間食したくなったら\nまず水を飲んだ","まず水"],["スクワット10回した","スクワット10回"]];
+const DAYS=["1/1","1/2","1/3"];
+const KEY="yametai-2027";
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const now=new Date();
+let day=now.getMonth()===0&&now.getDate()<=3?now.getDate()-1:0;
+const petals=Array.from({length:8},(_,i)=>{const r=i*Math.PI/4;return `<circle cx="${50+29*Math.cos(r)}" cy="${50+29*Math.sin(r)}" r="17"/>`}).join("");
+const STAMP=`<svg viewBox="0 0 100 100"><g fill="#ff7f9c">${petals}<circle cx="50" cy="50" r="33"/></g>
+<circle cx="50" cy="50" r="33" fill="#fff4f6"/><circle cx="50" cy="50" r="28" fill="none" stroke="#ff7f9c" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round"/>
+<text x="50" y="55" text-anchor="middle" font-family="'Arial Rounded MT Bold','Hiragino Maru Gothic ProN',sans-serif" font-size="17" font-weight="900" fill="#e0436a">Good!</text>
+<text x="50" y="40" text-anchor="middle" font-size="14" fill="#ff7f9c">♥</text>
+<text x="50" y="72" text-anchor="middle" font-size="11" fill="#e8a81c">★ ★ ★</text>
+<text x="92" y="16" text-anchor="middle" font-size="18" fill="#f2b522">✦</text></svg>`;
+const $=id=>document.getElementById(id);
+const cur=()=>data[day]||(data[day]={on:[],memo:""});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+
+DAYS.forEach((d,i)=>{const b=document.createElement("button");b.type="button";b.textContent=d;
+  b.onclick=()=>{day=i;$("msg").textContent="";render()};$("days").append(b)});
+ITEMS.forEach(([text],i)=>{const b=document.createElement("button");b.type="button";b.className="item";
+  b.innerHTML=`<span class="no">${i+1}</span><span>${text}</span><span class="stamp" aria-hidden="true"></span>`;
+  b.onclick=()=>{cur().on[i]=!cur().on[i];save();$("msg").textContent="";render()};$("items").append(b)});
+$("memo").oninput=e=>{cur().memo=e.target.value;save()};
+
+function render(){
+  [...$("days").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===day));
+  [...$("items").children].forEach((b,i)=>{const on=!!cur().on[i];b.setAttribute("aria-pressed",on);
+    const st=b.querySelector(".stamp");if(st.dataset.on!==String(on)){st.dataset.on=on;st.innerHTML=on?STAMP:"タップ"}});
+  const n=cur().on.filter(Boolean).length;
+  $("praise").textContent=n===5?"🎉 ぜんぶGOOD！すばらしい！":n?`💮 花丸！ ${n}個できたね`:"";
+  $("memo").value=cur().memo;
+}
+function report(){
+  const c=cur(),n=c.on.filter(Boolean).length;
+  return `【やめ隊！${DAYS[day]}】\n`+ITEMS.map(([,s],i)=>`${s}：${c.on[i]?"GOOD✨":"ー"}`).join("\n")
+    +`\n${n}個できました💮`+(c.memo.trim()?`\nひとこと：${c.memo.trim()}`:"");
+}
+function ready(){
+  if(cur().on.some(Boolean))return true;
+  $("msg").textContent="できたところを1つタップしてね";return false;
+}
+$("copy").onclick=async()=>{
+  if(!ready())return;
+  const t=report();
+  try{await navigator.clipboard.writeText(t);$("msg").textContent="コピーできたよ！オプチャに貼って投稿してね"}
+  catch(e){$("msg").innerHTML="下の文を長押しでコピーしてね<pre></pre>";$("msg").querySelector("pre").textContent=t}
+};
+$("share").onclick=()=>{if(ready())location.href="https://line.me/R/share?text="+encodeURIComponent(report())};
+render();
+</script>
+</body>
+</html>
