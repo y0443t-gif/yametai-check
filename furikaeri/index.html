@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>やめ隊！3日間の振り返り</title>
+<style>
+:root{--red:#b8232f;--gold:#c99a2e;--ivory:#fffaf0;--green:#3f6b35;--ink:#3a2a20}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;color:var(--ink);text-align:center;line-height:1.8;
+background:var(--red) radial-gradient(circle at 12px 12px,rgba(255,255,255,.09) 3px,transparent 4px) 0 0/28px 28px;padding:14px 12px 30px}
+main{max-width:440px;margin:0 auto;background:var(--ivory);border:3px solid var(--gold);outline:6px solid var(--ivory);border-radius:18px;padding:18px 14px 22px}
+.tag{color:var(--red);font-weight:bold;font-size:14px}
+h1{font-size:27px;line-height:1.45;color:var(--red);margin:4px 0 10px}
+.bubble{position:relative;background:#fff;border:2px solid var(--gold);border-radius:20px;padding:10px 14px;font-weight:bold;animation:float 2.4s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:#fff;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.card{background:#fff;border:2px solid #ead9ae;border-radius:14px;padding:12px;margin-top:10px;font-weight:bold;text-align:left;font-size:15px}
+.card p{text-align:center}
+.card ul{margin:10px 0;padding:10px 10px 10px 28px;background:var(--ivory);border-radius:10px}
+.card li{margin:4px 0}
+.card li::marker{color:var(--green)}
+h2{font-size:18px;color:var(--red);margin-top:18px}
+.mochi{display:block;width:130px;height:auto;margin:4px auto 0}
+.send{display:block;margin-top:10px;padding:16px;border-radius:30px;background:var(--red);color:#fff;font-size:18px;font-weight:bold;text-decoration:none;animation:pyon 1.8s ease-in-out infinite}
+.note{font-size:11px;line-height:1.7;margin-top:12px;color:#6d5a4a}
+@keyframes hop{0%,55%,100%{transform:none}63%{transform:translateY(-18px) rotate(-3deg)}72%{transform:scale(1.04,.96)}80%{transform:translateY(-8px) rotate(3deg)}88%{transform:none}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes pyon{0%,60%,100%{transform:none}72%{transform:translateY(-8px)}84%{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.me{display:block;width:230px;height:230px;margin:14px auto 0;padding:0;border:0;background:none;position:relative}
+.me img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform-origin:50% 100%}
+.me img.on{opacity:1}
+.me img.on.hop{animation:hop 2.2s ease-in-out infinite}
+.me img.on.sway{animation:sway 1.6s ease-in-out infinite}
+.me img.on.wow{animation:wow 2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateX(6px)}}
+@keyframes wow{0%,45%,100%{transform:none}52%{transform:scale(1.14)}58%{transform:scale(1.08) rotate(-4deg)}64%{transform:scale(1.12) rotate(4deg)}72%{transform:none}}
+@media (prefers-reduced-motion:reduce){.me img{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">🎍 お正月ダラダラ食べ やめ隊！ 🎍</p>
+  <h1>3日間の<br>振り返り</h1>
+  <p class="bubble">3日間おつかれさま😊<br>感想を聞かせてね✨</p>
+  <div class="me"><img src="yoshimi.webp" class="on hop" alt="よしみのキャラクター"></div>
+
+  <div class="card">
+    <p>3日間のチャレンジ、<br>やってみてどうだった？</p>
+    <ul>
+      <li>いつものお正月より、ダラダラ食べは少なくなった？</li>
+      <li>オプチャでみんなとやって、モチベーションは上がった？</li>
+      <li>体や気持ちの変化はあった？</li>
+    </ul>
+    <p>こんなことも含めて、<br>3日間の感想を教えてくれたら嬉しいな😊</p>
+  </div>
+
+  <h2>ひとことでも嬉しいよ💮</h2>
+  <img class="mochi" src="mochi-600.png" width="600" height="600" alt="はちまきをした鏡もち">
+  <a class="send" href="https://line.me/R/oaMessage/%40621lhmiv/?%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A">💌 よしみに感想を送る</a>
+  <p class="note">LINEが開いたら「振り返り」をそのまま送信してね<br>友だち追加がまだの人は、追加してからもう一度押してね</p>
+  <p class="note">いただいた感想は、お名前を出さずに発信で紹介させてね。<br>NGの人は「NG」と書いてください🙏</p>
+</main>
+</body>
+</html>
